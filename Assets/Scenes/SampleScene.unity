@@ -1507,6 +1507,8 @@ GameObject:
   - component: {fileID: 1108072712}
   - component: {fileID: 1108072717}
   - component: {fileID: 1108072716}
+  - component: {fileID: 1108072719}
+  - component: {fileID: 1108072718}
   m_Layer: 0
   m_Name: Homie
   m_TagString: Untagged
@@ -1657,6 +1659,40 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1108072718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108072711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a29ee4198ef99642ae280517c492dac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionBrain
+  sensors: {fileID: 1108072719}
+  playerTransform: {fileID: 467950377}
+  walkSpeed: 3.5
+  sprintSpeed: 6.5
+  evadeSpeed: 5
+  followOffsetSide: 1.5
+  followOffsetBehind: 2.5
+  currentState: 0
+--- !u!114 &1108072719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108072711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d4a5452c0c0c76478fdfe42b1b461be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionSensors
+  fireLineDangerRadius: 1.2
+  maxFireCheckDistance: 20
 --- !u!1 &1261511727
 GameObject:
   m_ObjectHideFlags: 0
@@ -1688,6 +1724,53 @@ Transform:
   m_Children:
   - {fileID: 471182180}
   - {fileID: 115635052}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1694277537
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1694277539}
+  - component: {fileID: 1694277538}
+  m_Layer: 0
+  m_Name: AnalyticsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1694277538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694277537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8027b5dfb3827714bb9404aa393298cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SessionMetricsTracker
+  sensors: {fileID: 1108072719}
+  agent: {fileID: 1108072717}
+  currentRun: 1
+--- !u!4 &1694277539
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694277537}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.01666, y: 0, z: 5.08745}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1824348319
@@ -2066,3 +2149,4 @@ SceneRoots:
   - {fileID: 1261511728}
   - {fileID: 467950377}
   - {fileID: 1108072715}
+  - {fileID: 1694277539}
